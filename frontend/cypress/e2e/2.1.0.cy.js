@@ -13,5 +13,6 @@ describe('Afficher accueil visiteur avec accès limités', () => {
   it("Charge la page d’accueil", () => {
     cy.visit('/')
     cy.contains('Corpo Padel')
+    cy.contains('Se connecter').click()
   })
 })

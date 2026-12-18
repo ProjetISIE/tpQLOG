@@ -7,7 +7,6 @@
     ];
   };
   inputs.nixpkgs.url = "github:NixOS/nixpkgs/nixpkgs-unstable";
-  # inputs.nixpkgs.url = "https://flakehub.com/f/NixOS/nixpkgs/0.1"; # unstable Nixpkgs
   outputs =
     { self, ... }@inputs:
     let
@@ -138,6 +137,8 @@
                 bcrypt
                 python-multipart
                 bleach
+                typescript-language-server
+                biome
                 (pkgs.writeShellApplication {
                   name = "e2e";
                   text = "npx run cypress & disown";
