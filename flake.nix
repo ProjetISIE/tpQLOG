@@ -138,6 +138,10 @@
                 bcrypt
                 python-multipart
                 bleach
+                (pkgs.writeShellApplication {
+                  name = "e2e";
+                  text = "npx run cypress & disown";
+                })
               ]);
           };
         }
