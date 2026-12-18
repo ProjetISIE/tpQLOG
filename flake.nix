@@ -57,6 +57,48 @@
               lib.concatStrings
             ];
           python = pkgs."python${concatMajorMinor version}";
+          # Runtime libraries of the Cypress binary fetched by npm (frontend/)
+          cypressLibs = lib.makeLibraryPath (
+            with pkgs;
+            [
+              stdenv.cc.cc.lib
+              zlib
+              glib
+              nss
+              nspr
+              dbus
+              atk
+              at-spi2-atk
+              at-spi2-core
+              cups
+              libdrm
+              libgbm
+              libGL
+              expat
+              libxkbcommon
+              gtk3
+              pango
+              cairo
+              gdk-pixbuf
+              freetype
+              fontconfig
+              alsa-lib
+              systemd # libudev
+              libnotify
+              libx11
+              libxcb
+              libxcomposite
+              libxdamage
+              libxext
+              libxfixes
+              libxrandr
+              libxrender
+              libxi
+              libxtst
+              libxscrnsaver
+              libxshmfence
+            ]
+          );
         in
         {
           default = pkgs.mkShellNoCC {
@@ -72,6 +114,10 @@
               EOF
               }
               venvVersionWarn
+
+              # Cypress downloads a generic Linux (Electron) binary: give nix-ld the
+              # shared libraries it needs (libgobject, nss, gtk3, X11…)
+              export NIX_LD_LIBRARY_PATH="${cypressLibs}''${NIX_LD_LIBRARY_PATH:+:$NIX_LD_LIBRARY_PATH}"
             '';
             packages =
               with pkgs;
